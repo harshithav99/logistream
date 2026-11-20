@@ -1,0 +1,27 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: logistream-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/logistream
+    username: logistream
+    password: logistream
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 3000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: localhost:9092
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
